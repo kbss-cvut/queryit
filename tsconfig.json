@@ -1,0 +1,21 @@
+{
+	"compilerOptions": {
+		"target": "ES2023",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"jsx": "react-jsx",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"isolatedModules": true,
+		"noEmit": true,
+		"paths": {
+			"@query-it/server/*": ["./src/server/*"],
+			"@query-it/client/*": ["./src/client/*"],
+			"@query-it/shared/*": ["./src/shared/*"]
+		}
+	},
+	"include": ["src", "drizzle.config.ts"]
+}

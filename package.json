@@ -1,0 +1,55 @@
+{
+	"name": "query-it",
+	"version": "0.0.1",
+	"description": "Simple app for running pre-defined SPARQL queries and downloading results",
+	"license": "MIT",
+	"author": "Hubert Aschermann",
+	"type": "module",
+	"main": "dist/server/index.js",
+	"scripts": {
+		"dev:server": "tsx watch --env-file=.env src/server/index.ts",
+		"dev:client": "vite",
+		"dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+		"build": "vite build && tsc -p tsconfig.server.json && tsc-alias -p tsconfig.server.json",
+		"start": "node --env-file=.env dist/server/index.js",
+		"db:push": "drizzle-kit push",
+		"db:generate": "drizzle-kit generate",
+		"format": "biome format --write .",
+		"lint": "biome lint .",
+		"check": "biome check --write ."
+	},
+	"dependencies": {
+		"@uiw/react-codemirror": "^4.25.12",
+		"bcryptjs": "^3.0.3",
+		"better-sqlite3": "^13.2.0",
+		"codemirror-lang-sparql": "^2.1.0",
+		"drizzle-orm": "^0.45.4",
+		"exceljs": "^4.4.0",
+		"express": "^5.3.0",
+		"express-rate-limit": "^8.7.4",
+		"jsonwebtoken": "^9.0.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.8",
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/express": "^5.0.6",
+		"@types/jsonwebtoken": "^9.0.10",
+		"@types/node": "^26.6.6",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.0",
+		"concurrently": "^10.0.7",
+		"drizzle-kit": "^0.31.11",
+		"tsc-alias": "^1.9.10",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2",
+		"vite": "^8.3.8"
+	},
+	"overrides": {
+		"esbuild": "^0.28.1",
+		"uuid": ">=11.1.1"
+	}
+}
