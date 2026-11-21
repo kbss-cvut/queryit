@@ -1,8 +1,8 @@
 import type { Controller } from '@query-it/server/controllers/Controller';
-import type { SavedQuery } from '@query-it/server/db/schema';
 import type { QueryService } from '@query-it/server/services/QueryService';
 import {
 	createQuerySchema,
+	type QueryResponseDto,
 	queryIdParamSchema,
 	updateQuerySchema,
 } from '@query-it/shared/schemas/query.schema';
@@ -43,9 +43,9 @@ export class QueryController implements Controller {
 	 * Retrieves all saved SPARQL queries ordered alphabetically by name.
 	 *
 	 * @param _req - Express request object (unused).
-	 * @param res - Express response object returning `200 OK` with `SavedQuery[]`.
+	 * @param res - Express response object returning `200 OK` with `QueryResponseDto[]`.
 	 */
-	private getAll = (_req: Request, res: Response<SavedQuery[]>): void => {
+	private getAll = (_req: Request, res: Response<QueryResponseDto[]>): void => {
 		const queries = this.queryService.getAllQueries();
 		res.json(queries);
 	};
@@ -56,11 +56,11 @@ export class QueryController implements Controller {
 	 * Retrieves a single saved SPARQL query by its UUID.
 	 *
 	 * @param req - Express request object containing the `:id` route parameter.
-	 * @param res - Express response object returning `200 OK` with `SavedQuery`.
+	 * @param res - Express response object returning `200 OK` with `QueryResponseDto`.
 	 * @throws {ZodError} If `:id` is not a valid UUID (`400 Bad Request`).
 	 * @throws {NotFoundError} If no query exists with the given ID (`404 Not Found`).
 	 */
-	private getById = (req: Request, res: Response<SavedQuery>): void => {
+	private getById = (req: Request, res: Response<QueryResponseDto>): void => {
 		const { id } = queryIdParamSchema.parse(req.params);
 		const query = this.queryService.getQueryById(id);
 		res.json(query);
@@ -72,10 +72,10 @@ export class QueryController implements Controller {
 	 * Creates and persists a new SPARQL query definition.
 	 *
 	 * @param req - Express request object containing {@link CreateQueryDto} in `req.body`.
-	 * @param res - Express response object returning `201 Created` with the created `SavedQuery`.
+	 * @param res - Express response object returning `201 Created` with the created `QueryResponseDto`.
 	 * @throws {ZodError} If the request body fails schema validation (`400 Bad Request`).
 	 */
-	private create = (req: Request, res: Response<SavedQuery>): void => {
+	private create = (req: Request, res: Response<QueryResponseDto>): void => {
 		const dto = createQuerySchema.parse(req.body);
 		const created = this.queryService.createQuery(dto);
 		res.status(201).json(created);
@@ -87,11 +87,11 @@ export class QueryController implements Controller {
 	 * Updates an existing saved SPARQL query's metadata or query string.
 	 *
 	 * @param req - Express request object with `:id` in `req.params` and {@link UpdateQueryDto} in `req.body`.
-	 * @param res - Express response object returning `200 OK` with the updated `SavedQuery`.
+	 * @param res - Express response object returning `200 OK` with the updated `QueryResponseDto`.
 	 * @throws {ZodError} If `:id` or the request body fails validation (`400 Bad Request`).
 	 * @throws {NotFoundError} If no query exists with the given ID (`404 Not Found`).
 	 */
-	private update = (req: Request, res: Response<SavedQuery>): void => {
+	private update = (req: Request, res: Response<QueryResponseDto>): void => {
 		const { id } = queryIdParamSchema.parse(req.params);
 		const dto = updateQuerySchema.parse(req.body);
 		const updated = this.queryService.updateQuery(id, dto);

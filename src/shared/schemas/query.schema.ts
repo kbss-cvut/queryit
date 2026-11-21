@@ -18,3 +18,13 @@ export const updateQuerySchema = createQuerySchema
 
 export type CreateQueryDto = z.infer<typeof createQuerySchema>;
 export type UpdateQueryDto = z.infer<typeof updateQuerySchema>;
+
+export interface QueryResponseDto {
+	id: string;
+	name: string;
+	description: string | null;
+	sparqlQuery: string;
+	authorId: string | null;
+	createdAt: string;
+	updatedAt: string;
+}
