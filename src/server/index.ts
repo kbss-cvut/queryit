@@ -1,12 +1,7 @@
-import { App } from '@query-it/server/App';
-import { DatabaseClient } from '@query-it/server/db/DatabaseClient';
+import { env } from '@query-it/server/config/env';
+import { createApp } from '@query-it/server/container';
 
-const host = process.env.HOST || '0.0.0.0';
-const port = Number(process.env.PORT) || 3000;
-const dbPath = process.env.DB_PATH || './data/query-it.db';
-
-const dbClient = new DatabaseClient(dbPath);
-const app = new App(host, port, dbClient);
+const app = createApp(env);
 
 app.start();
 

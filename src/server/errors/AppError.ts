@@ -4,7 +4,7 @@ export type ErrorCode =
 	| 'NOT_FOUND'
 	| 'QUERY_CANCELLED'
 	| 'SERVER_BUSY'
-	| 'UPSTREAM_GRAPHDB_ERROR'
+	| 'SPARQL_ENDPOINT_ERROR'
 	| 'INTERNAL_ERROR';
 
 export abstract class AppError extends Error {
