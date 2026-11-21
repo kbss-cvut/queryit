@@ -4,6 +4,7 @@ export type ErrorCode =
 	| 'NOT_FOUND'
 	| 'QUERY_CANCELLED'
 	| 'SERVER_BUSY'
+	| 'TOO_MANY_REQUESTS'
 	| 'SPARQL_ENDPOINT_ERROR'
 	| 'INTERNAL_ERROR';
 

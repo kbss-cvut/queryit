@@ -10,6 +10,8 @@ const envSchema = z.object({
 		.trim()
 		.transform((val) => val || undefined)
 		.optional(),
+	QUERY_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
+	QUERY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;

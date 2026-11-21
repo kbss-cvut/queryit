@@ -11,7 +11,7 @@ import {
 	queryIdParamSchema,
 	updateQuerySchema,
 } from '@query-it/shared/schemas/query.schema';
-import { type Request, type Response, Router } from 'express';
+import { type Request, type RequestHandler, type Response, Router } from 'express';
 
 /**
  * REST controller managing the catalog of saved SPARQL queries.
@@ -26,8 +26,12 @@ export class QueryController implements Controller {
 
 	/**
 	 * @param queryService - Business logic service for saved SPARQL queries.
+	 * @param executionLimiter - Rate-limiting middleware applied to query execution requests.
 	 */
-	public constructor(private readonly queryService: QueryService) {
+	public constructor(
+		private readonly queryService: QueryService,
+		private readonly executionLimiter: RequestHandler
+	) {
 		this.initializeRoutes();
 	}
 
@@ -38,7 +42,7 @@ export class QueryController implements Controller {
 		this.router.get('/', this.getAll);
 		this.router.get('/:id', this.getById);
 		this.router.post('/', this.create);
-		this.router.post('/:id/execute', this.execute);
+		this.router.post('/:id/execute', this.executionLimiter, this.execute);
 		this.router.post('/executions/:executionId/cancel', this.cancelExecution);
 		this.router.patch('/:id', this.update);
 		this.router.delete('/:id', this.delete);
@@ -98,6 +102,7 @@ export class QueryController implements Controller {
 	 * @param res - Express response returning `200 OK` with {@link SparqlJsonResults}.
 	 * @throws {ZodError} If `:id` or `req.body` fails schema validation (`400 Bad Request`).
 	 * @throws {NotFoundError} If no saved query exists with the given ID (`404 Not Found`).
+	 * @throws {TooManyRequestsError} If the IP exceeds the execution rate limit (`429 Too Many Requests`).
 	 * @throws {QueryCancelledError} If the execution is cancelled or times out (`499`).
 	 * @throws {SparqlEndpointError} If the upstream SPARQL endpoint fails (`502 Bad Gateway`).
 	 * @throws {ServerBusyError} If the concurrency limit is reached (`503 Service Unavailable`).
