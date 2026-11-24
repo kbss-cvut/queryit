@@ -12,6 +12,18 @@ const envSchema = z.object({
 		.optional(),
 	QUERY_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
 	QUERY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
+	NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+	JWT_SECRET: z.string().min(32),
+	JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(86_400),
+	DEFAULT_ADMIN_USERNAME: z
+		.string()
+		.trim()
+		.transform((val) => val || undefined)
+		.optional(),
+	DEFAULT_ADMIN_PASSWORD: z
+		.string()
+		.transform((val) => val || undefined)
+		.optional(),
 });
 
 export type EnvConfig = z.infer<typeof envSchema>;
@@ -25,4 +37,8 @@ function loadEnv(): EnvConfig {
 	return result.data;
 }
 
+/**
+ * Validated runtime environment configuration loaded from `process.env`.
+ * Throws at startup if required variables are missing or malformed.
+ */
 export const env: EnvConfig = loadEnv();

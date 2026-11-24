@@ -2,6 +2,7 @@ export type ErrorCode =
 	| 'VALIDATION_ERROR'
 	| 'UNAUTHORIZED'
 	| 'NOT_FOUND'
+	| 'CONFLICT'
 	| 'QUERY_CANCELLED'
 	| 'SERVER_BUSY'
 	| 'TOO_MANY_REQUESTS'

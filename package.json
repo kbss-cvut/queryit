@@ -16,15 +16,16 @@
 		"db:generate": "drizzle-kit generate",
 		"format": "biome format --write .",
 		"lint": "biome lint .",
-		"check": "biome check --write ."
+		"check": "biome check --write .",
+		"user:create": "tsx --env-file=.env src/server/commands/createUser.ts"
 	},
 	"dependencies": {
 		"@uiw/react-codemirror": "^4.25.12",
-		"bcryptjs": "^3.0.3",
+		"argon2": "^0.45.2",
 		"better-sqlite3": "^13.2.0",
 		"codemirror-lang-sparql": "^2.1.0",
+		"cookie-parser": "^1.4.7",
 		"drizzle-orm": "^0.45.4",
-		"exceljs": "^4.4.0",
 		"express": "^5.3.0",
 		"express-rate-limit": "^8.7.5",
 		"jsonwebtoken": "^9.0.3",
@@ -35,6 +36,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.8",
 		"@types/better-sqlite3": "^9.6.0",
+		"@types/cookie-parser": "^1.4.10",
 		"@types/express": "^5.0.6",
 		"@types/jsonwebtoken": "^9.0.10",
 		"@types/node": "^26.6.6",
