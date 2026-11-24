@@ -1,4 +1,5 @@
 import type { Controller } from '@query-it/server/controllers/Controller';
+import { getAuthenticatedUser } from '@query-it/server/middleware/requireAuth';
 import type { QueryService } from '@query-it/server/services/QueryService';
 import {
 	executeQuerySchema,
@@ -13,12 +14,18 @@ import {
 } from '@query-it/shared/schemas/query.schema';
 import { type Request, type RequestHandler, type Response, Router } from 'express';
 
+/** Route-level middleware dependencies for {@link QueryController}. */
+export interface QueryControllerMiddleware {
+	executionLimiter: RequestHandler;
+	requireAuth: RequestHandler;
+}
+
 /**
  * REST controller managing the catalog of saved SPARQL queries.
  *
- * Mounted at `/api/queries`. Provides public read endpoints for listing and
- * inspecting queries, as well as write endpoints for creating, updating,
- * and deleting saved queries.
+ * Mounted at `/api/queries`. Provides public read and execution endpoints,
+ * as well as authenticated write endpoints for creating, updating, and
+ * deleting saved queries.
  */
 export class QueryController implements Controller {
 	public readonly path = '/api/queries';
@@ -26,11 +33,11 @@ export class QueryController implements Controller {
 
 	/**
 	 * @param queryService - Business logic service for saved SPARQL queries.
-	 * @param executionLimiter - Rate-limiting middleware applied to query execution requests.
+	 * @param middleware - Execution rate-limiting and authentication middleware.
 	 */
 	public constructor(
 		private readonly queryService: QueryService,
-		private readonly executionLimiter: RequestHandler
+		private readonly middleware: QueryControllerMiddleware
 	) {
 		this.initializeRoutes();
 	}
@@ -41,11 +48,11 @@ export class QueryController implements Controller {
 	private initializeRoutes(): void {
 		this.router.get('/', this.getAll);
 		this.router.get('/:id', this.getById);
-		this.router.post('/', this.create);
-		this.router.post('/:id/execute', this.executionLimiter, this.execute);
+		this.router.post('/', this.middleware.requireAuth, this.create);
+		this.router.post('/:id/execute', this.middleware.executionLimiter, this.execute);
 		this.router.post('/executions/:executionId/cancel', this.cancelExecution);
-		this.router.patch('/:id', this.update);
-		this.router.delete('/:id', this.delete);
+		this.router.patch('/:id', this.middleware.requireAuth, this.update);
+		this.router.delete('/:id', this.middleware.requireAuth, this.delete);
 	}
 
 	/**
@@ -85,10 +92,12 @@ export class QueryController implements Controller {
 	 * @param req - Express request object containing `CreateQueryDto` in `req.body`.
 	 * @param res - Express response object returning `201 Created` with the created `QueryResponseDto`.
 	 * @throws {ZodError} If the request body fails schema validation (`400 Bad Request`).
+	 * @throws {UnauthorizedError} If the request is not authenticated (`401 Unauthorized`).
 	 */
 	private create = (req: Request, res: Response<QueryResponseDto>): void => {
 		const dto = createQuerySchema.parse(req.body);
-		const created = this.queryService.createQuery(dto);
+		const { id: authorId } = getAuthenticatedUser(req);
+		const created = this.queryService.createQuery(dto, authorId);
 		res.status(201).json(created);
 	};
 
@@ -137,6 +146,7 @@ export class QueryController implements Controller {
 	 * @param req - Express request object with `:id` in `req.params` and `UpdateQueryDto` in `req.body`.
 	 * @param res - Express response object returning `200 OK` with the updated `QueryResponseDto`.
 	 * @throws {ZodError} If `:id` or the request body fails validation (`400 Bad Request`).
+	 * @throws {UnauthorizedError} If the request is not authenticated (`401 Unauthorized`).
 	 * @throws {NotFoundError} If no query exists with the given ID (`404 Not Found`).
 	 */
 	private update = (req: Request, res: Response<QueryResponseDto>): void => {
@@ -154,6 +164,7 @@ export class QueryController implements Controller {
 	 * @param req - Express request object containing the `:id` route parameter.
 	 * @param res - Express response object returning `204 No Content`.
 	 * @throws {ZodError} If `:id` is not a valid UUID (`400 Bad Request`).
+	 * @throws {UnauthorizedError} If the request is not authenticated (`401 Unauthorized`).
 	 * @throws {NotFoundError} If no query exists with the given ID (`404 Not Found`).
 	 */
 	private delete = (req: Request, res: Response<void>): void => {

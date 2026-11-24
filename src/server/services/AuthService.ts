@@ -15,13 +15,7 @@ import * as z from 'zod';
 
 const authTokenPayloadSchema = z.object({
 	sub: z.uuid(),
-	username: z.string().min(1),
 });
-
-export interface AuthenticatedUser {
-	id: string;
-	username: string;
-}
 
 export interface LoginResult {
 	token: string;
@@ -55,7 +49,7 @@ export class AuthService {
 			throw new UnauthorizedError('Invalid username or password');
 		}
 
-		const token = jwt.sign({ username: user.username }, this.jwtSecret, {
+		const token = jwt.sign({}, this.jwtSecret, {
 			algorithm: 'HS256',
 			subject: user.id,
 			expiresIn: this.jwtExpiresInSeconds,
@@ -68,11 +62,11 @@ export class AuthService {
 	}
 
 	/**
-	 * Verifies a JWT string and returns the authenticated user claims.
+	 * Verifies a JWT and confirms the associated user still exists.
 	 *
-	 * @throws {UnauthorizedError} If the token is invalid, expired, or malformed.
+	 * @throws {UnauthorizedError} If the token is invalid, expired, or the account no longer exists.
 	 */
-	public verifyToken(token: string): AuthenticatedUser {
+	public verifyToken(token: string): UserResponseDto {
 		try {
 			const decoded: unknown = jwt.verify(token, this.jwtSecret, {
 				algorithms: ['HS256'],
@@ -81,10 +75,13 @@ export class AuthService {
 			if (!parsed.success) {
 				throw new UnauthorizedError('Invalid authentication token');
 			}
-			return {
-				id: parsed.data.sub,
-				username: parsed.data.username,
-			};
+
+			const user = this.userRepository.findById(parsed.data.sub);
+			if (!user) {
+				throw new UnauthorizedError('Invalid or expired authentication token');
+			}
+
+			return this.toDto(user);
 		} catch (err: unknown) {
 			if (err instanceof UnauthorizedError) {
 				throw err;

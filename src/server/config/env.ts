@@ -12,6 +12,8 @@ const envSchema = z.object({
 		.optional(),
 	QUERY_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
 	QUERY_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
+	LOGIN_RATE_LIMIT_WINDOW_MS: z.coerce.number().int().positive().default(60_000),
+	LOGIN_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(10),
 	NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
 	JWT_SECRET: z.string().min(32),
 	JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive().default(86_400),
