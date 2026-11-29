@@ -2,7 +2,7 @@ import { AppError } from '@query-it/server/errors/AppError';
 import * as z from 'zod';
 
 export class ValidationError extends AppError {
-	constructor(
+	public constructor(
 		details?: Record<string, string[] | undefined>,
 		message = 'Request validation failed'
 	) {

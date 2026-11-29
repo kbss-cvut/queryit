@@ -1,27 +1,22 @@
-export type ErrorCode =
-	| 'VALIDATION_ERROR'
-	| 'UNAUTHORIZED'
-	| 'NOT_FOUND'
-	| 'CONFLICT'
-	| 'QUERY_CANCELLED'
-	| 'SERVER_BUSY'
-	| 'TOO_MANY_REQUESTS'
-	| 'SPARQL_ENDPOINT_ERROR'
-	| 'INTERNAL_ERROR';
+import type {
+	ApiErrorResponse,
+	ErrorCode,
+	ErrorDetails,
+} from '@query-it/shared/schemas/error.schema';
 
 export abstract class AppError extends Error {
 	protected constructor(
 		public readonly statusCode: number,
 		public readonly code: ErrorCode,
 		message: string,
-		public readonly details?: Record<string, string[] | undefined>
+		public readonly details?: ErrorDetails
 	) {
 		super(message);
 		this.name = new.target.name;
 		Object.setPrototypeOf(this, new.target.prototype);
 	}
 
-	public toJSON(): Record<string, unknown> {
+	public toJSON(): ApiErrorResponse {
 		return {
 			code: this.code,
 			message: this.message,
