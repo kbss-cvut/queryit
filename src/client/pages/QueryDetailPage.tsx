@@ -1,7 +1,9 @@
 import { QueryDetails } from '@query-it/client/component/queries/QueryDetails';
+import { translateError } from '@query-it/client/i18n/translateError';
 import { useSavedQuery } from '@query-it/client/query/hooks/useSavedQuery';
 import type { QueryResponseDto } from '@query-it/shared/schemas/query.schema';
 import { ArrowLeft, Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';
 
 interface QueryDetailBodyProps {
@@ -11,11 +13,13 @@ interface QueryDetailBodyProps {
 }
 
 function QueryDetailBody({ query, isLoading, error }: QueryDetailBodyProps) {
+	const { t } = useTranslation();
+
 	if (isLoading) {
 		return (
 			<div className="flex items-center gap-2 rounded border border-line bg-surface p-6 text-xs text-ink-muted">
-				<Loader2 className="h-4 w-4 animate-spin" />
-				<span>Loading query...</span>
+				<Loader2 className="size-4 animate-spin" aria-hidden="true" />
+				<span>{t('queries.detail.loading')}</span>
 			</div>
 		);
 	}
@@ -26,7 +30,7 @@ function QueryDetailBody({ query, isLoading, error }: QueryDetailBodyProps) {
 				role="alert"
 				className="rounded border border-danger-line bg-danger-subtle p-4 text-xs text-danger-ink"
 			>
-				{error.message}
+				{translateError(error, t)}
 			</div>
 		);
 	}
@@ -34,7 +38,7 @@ function QueryDetailBody({ query, isLoading, error }: QueryDetailBodyProps) {
 	if (!query) {
 		return (
 			<div className="rounded border border-line bg-surface p-6 text-sm text-ink-muted">
-				Query not found.
+				{t('queries.detail.notFound')}
 			</div>
 		);
 	}
@@ -46,6 +50,7 @@ function QueryDetailBody({ query, isLoading, error }: QueryDetailBodyProps) {
  * Detail page for inspecting and running a single saved SPARQL query.
  */
 export function QueryDetailPage() {
+	const { t } = useTranslation();
 	const { id } = useParams<{ id: string }>();
 	const { data: query, isLoading, error } = useSavedQuery(id);
 
@@ -56,8 +61,8 @@ export function QueryDetailPage() {
 					to="/"
 					className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted transition hover:text-ink"
 				>
-					<ArrowLeft className="h-3.5 w-3.5" />
-					<span>Back to queries</span>
+					<ArrowLeft className="size-3.5" aria-hidden="true" />
+					<span>{t('queries.detail.backToList')}</span>
 				</Link>
 			</div>
 

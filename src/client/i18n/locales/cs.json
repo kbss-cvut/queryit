@@ -1,0 +1,33 @@
+{
+	"queries": {
+		"catalog": {
+			"title": "Uložené dotazy"
+		},
+		"list": {
+			"filterPlaceholder": "Filtrovat dotazy...",
+			"loading": "Načítání dotazů...",
+			"empty": "Zatím nejsou k dispozici žádné uložené dotazy.",
+			"noMatches": "Žádné odpovídající dotazy nebyly nalezeny."
+		},
+		"detail": {
+			"backToList": "Zpět na dotazy",
+			"loading": "Načítání dotazu...",
+			"notFound": "Dotaz nebyl nalezen.",
+			"noDescription": "Popis není k dispozici."
+		}
+	},
+	"errors": {
+		"VALIDATION_ERROR": "Požadavek obsahuje neplatná data.",
+		"UNAUTHORIZED": "Pro tuto akci je nutné přihlášení.",
+		"NOT_FOUND": "Požadovaný záznam nebyl nalezen.",
+		"CONFLICT": "Záznam s těmito údaji již existuje.",
+		"QUERY_CANCELLED": "Provádění dotazu bylo zrušeno.",
+		"SERVER_BUSY": "Server je momentálně přetížen, zkuste to prosím za chvíli.",
+		"TOO_MANY_REQUESTS": "Příliš mnoho požadavků, zkuste to prosím později.",
+		"SPARQL_ENDPOINT_ERROR": "SPARQL endpoint vrátil chybu nebo je nedostupný.",
+		"INTERNAL_ERROR": "Došlo k neočekávané chybě serveru.",
+		"HTTP_ERROR": "Požadavek se nezdařil.",
+		"NETWORK_ERROR": "Nepodařilo se spojit se serverem.",
+		"UNKNOWN": "Došlo k neočekávané chybě."
+	}
+}

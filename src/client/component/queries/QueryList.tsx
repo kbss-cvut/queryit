@@ -1,7 +1,9 @@
 import { QueryListItem } from '@query-it/client/component/queries/QueryListItem';
+import { translateError } from '@query-it/client/i18n/translateError';
 import type { QueryResponseDto } from '@query-it/shared/schemas/query.schema';
 import { Loader2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export interface QueryListProps {
 	queries: readonly QueryResponseDto[];
@@ -17,11 +19,13 @@ interface QueryListBodyProps {
 }
 
 function QueryListBody({ queries, hasAnyQueries, isLoading, error }: QueryListBodyProps) {
+	const { t } = useTranslation();
+
 	if (isLoading) {
 		return (
 			<div className="flex items-center gap-2 p-4 text-xs text-ink-muted">
-				<Loader2 className="h-3.5 w-3.5 animate-spin" />
-				<span>Loading queries...</span>
+				<Loader2 className="size-3.5 animate-spin" />
+				<span>{t('queries.list.loading')}</span>
 			</div>
 		);
 	}
@@ -32,17 +36,17 @@ function QueryListBody({ queries, hasAnyQueries, isLoading, error }: QueryListBo
 				role="alert"
 				className="m-3 rounded border border-danger-line bg-danger-subtle p-3 text-xs text-danger-ink"
 			>
-				{error.message}
+				{translateError(error, t)}
 			</div>
 		);
 	}
 
 	if (!hasAnyQueries) {
-		return <p className="p-4 text-xs text-ink-muted">No saved queries available.</p>;
+		return <p className="p-4 text-xs text-ink-muted">{t('queries.list.empty')}</p>;
 	}
 
 	if (queries.length === 0) {
-		return <p className="p-4 text-xs text-ink-muted">No matching queries found.</p>;
+		return <p className="p-4 text-xs text-ink-muted">{t('queries.list.noMatches')}</p>;
 	}
 
 	return (
@@ -55,9 +59,11 @@ function QueryListBody({ queries, hasAnyQueries, isLoading, error }: QueryListBo
 }
 
 /**
- * Filterable sidebar listing saved SPARQL queries.
+ * Filterable list of saved SPARQL queries.
  */
 export function QueryList({ queries, isLoading, error }: QueryListProps) {
+	const { t } = useTranslation();
+
 	const [searchTerm, setSearchTerm] = useState('');
 
 	const filteredQueries = useMemo(() => {
@@ -81,8 +87,8 @@ export function QueryList({ queries, isLoading, error }: QueryListProps) {
 						type="search"
 						value={searchTerm}
 						onChange={(e) => setSearchTerm(e.target.value)}
-						placeholder="Filter queries..."
-						aria-label="Filter queries"
+						placeholder={t('queries.list.filterPlaceholder')}
+						aria-label={t('queries.list.filterPlaceholder')}
 						className="w-full bg-transparent text-xs text-ink placeholder:text-ink-muted focus:outline-none"
 					/>
 				</label>

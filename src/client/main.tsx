@@ -1,3 +1,4 @@
+import '@query-it/client/i18n';
 import '@query-it/client/index.css';
 import { App } from '@query-it/client/App';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
