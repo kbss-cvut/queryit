@@ -8,4 +8,8 @@ export const queriesApi = {
 	getAll(signal?: AbortSignal): Promise<QueryResponseDto[]> {
 		return apiRequest<QueryResponseDto[]>('/api/queries', { signal });
 	},
+
+	getById(id: string, signal?: AbortSignal): Promise<QueryResponseDto> {
+		return apiRequest<QueryResponseDto>(`/api/queries/${id}`, { signal });
+	},
 };
