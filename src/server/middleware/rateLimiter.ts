@@ -1,4 +1,4 @@
-import { TooManyRequestsError } from '@query-it/server/errors/TooManyRequestsError';
+import { TooManyRequestsError } from '@queryit/server/errors/TooManyRequestsError';
 import type { RequestHandler } from 'express';
 import { rateLimit } from 'express-rate-limit';
 

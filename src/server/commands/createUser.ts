@@ -1,10 +1,10 @@
 import { createInterface } from 'node:readline/promises';
 import { Writable } from 'node:stream';
-import { env } from '@query-it/server/config/env';
-import { DatabaseClient } from '@query-it/server/db/DatabaseClient';
-import { UserRepository } from '@query-it/server/repositories/UserRepository';
-import { AuthService } from '@query-it/server/services/AuthService';
-import { createUserSchema } from '@query-it/shared/schemas/auth.schema';
+import { env } from '@queryit/server/config/env';
+import { DatabaseClient } from '@queryit/server/db/DatabaseClient';
+import { UserRepository } from '@queryit/server/repositories/UserRepository';
+import { AuthService } from '@queryit/server/services/AuthService';
+import { createUserSchema } from '@queryit/shared/schemas/auth.schema';
 import * as z from 'zod';
 
 async function promptText(label: string): Promise<string> {

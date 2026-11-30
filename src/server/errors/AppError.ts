@@ -2,7 +2,7 @@ import type {
 	ApiErrorResponse,
 	ErrorCode,
 	ErrorDetails,
-} from '@query-it/shared/schemas/error.schema';
+} from '@queryit/shared/schemas/error.schema';
 
 export abstract class AppError extends Error {
 	protected constructor(

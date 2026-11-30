@@ -1,14 +1,14 @@
 import { randomBytes } from 'node:crypto';
-import type { User } from '@query-it/server/db/schema';
-import { ConflictError } from '@query-it/server/errors/ConflictError';
-import { UnauthorizedError } from '@query-it/server/errors/UnauthorizedError';
-import type { UserRepository } from '@query-it/server/repositories/UserRepository';
+import type { User } from '@queryit/server/db/schema';
+import { ConflictError } from '@queryit/server/errors/ConflictError';
+import { UnauthorizedError } from '@queryit/server/errors/UnauthorizedError';
+import type { UserRepository } from '@queryit/server/repositories/UserRepository';
 import {
 	type CreateUserDto,
 	createUserSchema,
 	type LoginDto,
 	type UserResponseDto,
-} from '@query-it/shared/schemas/auth.schema';
+} from '@queryit/shared/schemas/auth.schema';
 import argon2 from 'argon2';
 import jwt from 'jsonwebtoken';
 import * as z from 'zod';

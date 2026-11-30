@@ -1,4 +1,4 @@
-import { AppError } from '@query-it/server/errors/AppError';
+import { AppError } from '@queryit/server/errors/AppError';
 
 export class QueryCancelledError extends AppError {
 	public constructor(message = 'Query execution was cancelled or timed out') {

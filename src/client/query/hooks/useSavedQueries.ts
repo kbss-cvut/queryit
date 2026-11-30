@@ -1,5 +1,5 @@
-import { queriesApi } from '@query-it/client/api/queriesApi';
-import { queryKeys } from '@query-it/client/query/queryKeys';
+import { queriesApi } from '@queryit/client/api/queriesApi';
+import { queryKeys } from '@queryit/client/query/queryKeys';
 import { useQuery } from '@tanstack/react-query';
 
 /**

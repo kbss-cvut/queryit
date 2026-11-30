@@ -1,4 +1,4 @@
-import { AppError } from '@query-it/server/errors/AppError';
+import { AppError } from '@queryit/server/errors/AppError';
 import * as z from 'zod';
 
 export class ValidationError extends AppError {

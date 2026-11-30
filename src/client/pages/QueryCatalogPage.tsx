@@ -1,5 +1,5 @@
-import { QueryList } from '@query-it/client/component/queries/QueryList';
-import { useSavedQueries } from '@query-it/client/query/hooks/useSavedQueries';
+import { QueryList } from '@queryit/client/component/queries/QueryList';
+import { useSavedQueries } from '@queryit/client/query/hooks/useSavedQueries';
 import { useTranslation } from 'react-i18next';
 
 /**

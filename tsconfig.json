@@ -12,9 +12,9 @@
 		"isolatedModules": true,
 		"noEmit": true,
 		"paths": {
-			"@query-it/server/*": ["./src/server/*"],
-			"@query-it/client/*": ["./src/client/*"],
-			"@query-it/shared/*": ["./src/shared/*"]
+			"@queryit/server/*": ["./src/server/*"],
+			"@queryit/client/*": ["./src/client/*"],
+			"@queryit/shared/*": ["./src/shared/*"]
 		}
 	},
 	"include": ["src", "drizzle.config.ts"]

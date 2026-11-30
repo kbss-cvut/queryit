@@ -1,5 +1,5 @@
-import { QueryCatalogPage } from '@query-it/client/pages/QueryCatalogPage';
-import { QueryDetailPage } from '@query-it/client/pages/QueryDetailPage';
+import { QueryCatalogPage } from '@queryit/client/pages/QueryCatalogPage';
+import { QueryDetailPage } from '@queryit/client/pages/QueryDetailPage';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 
 /**

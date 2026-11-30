@@ -1,5 +1,5 @@
-import { apiRequest } from '@query-it/client/api/client';
-import type { QueryResponseDto } from '@query-it/shared/schemas/query.schema';
+import { apiRequest } from '@queryit/client/api/client';
+import type { QueryResponseDto } from '@queryit/shared/schemas/query.schema';
 
 /**
  * REST client functions for `/api/queries`.

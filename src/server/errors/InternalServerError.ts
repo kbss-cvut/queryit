@@ -1,4 +1,4 @@
-import { AppError } from '@query-it/server/errors/AppError';
+import { AppError } from '@queryit/server/errors/AppError';
 
 export class InternalServerError extends AppError {
 	public constructor(message = 'Internal server error') {

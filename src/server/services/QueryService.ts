@@ -1,13 +1,13 @@
-import type { SparqlClient } from '@query-it/server/clients/SparqlClient';
-import type { SavedQuery } from '@query-it/server/db/schema';
-import { NotFoundError } from '@query-it/server/errors/NotFoundError';
-import type { QueryRepository } from '@query-it/server/repositories/QueryRepository';
-import type { SparqlJsonResults } from '@query-it/shared/schemas/execution.schema';
+import type { SparqlClient } from '@queryit/server/clients/SparqlClient';
+import type { SavedQuery } from '@queryit/server/db/schema';
+import { NotFoundError } from '@queryit/server/errors/NotFoundError';
+import type { QueryRepository } from '@queryit/server/repositories/QueryRepository';
+import type { SparqlJsonResults } from '@queryit/shared/schemas/execution.schema';
 import type {
 	CreateQueryDto,
 	QueryResponseDto,
 	UpdateQueryDto,
-} from '@query-it/shared/schemas/query.schema';
+} from '@queryit/shared/schemas/query.schema';
 
 export class QueryService {
 	public constructor(

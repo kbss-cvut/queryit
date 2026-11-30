@@ -1,4 +1,4 @@
-import { AppError } from '@query-it/server/errors/AppError';
+import { AppError } from '@queryit/server/errors/AppError';
 
 export class TooManyRequestsError extends AppError {
 	public constructor(message = 'Too many requests, please try again later') {

@@ -1,4 +1,4 @@
-import type { QueryResponseDto } from '@query-it/shared/schemas/query.schema';
+import type { QueryResponseDto } from '@queryit/shared/schemas/query.schema';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
 

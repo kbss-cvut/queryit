@@ -1,5 +1,5 @@
-import cs from '@query-it/client/i18n/locales/cs.json';
-import en from '@query-it/client/i18n/locales/en.json';
+import cs from '@queryit/client/i18n/locales/cs.json';
+import en from '@queryit/client/i18n/locales/en.json';
 import i18n from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
@@ -38,7 +38,7 @@ void i18n
 		detection: {
 			order: ['localStorage', 'navigator'],
 			caches: ['localStorage'],
-			lookupLocalStorage: 'query_it_lang',
+			lookupLocalStorage: 'queryit_lang',
 		},
 	});
 

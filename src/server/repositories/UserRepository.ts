@@ -1,5 +1,5 @@
-import type { AppDatabase, DatabaseClient } from '@query-it/server/db/DatabaseClient';
-import { type NewUser, type User, users } from '@query-it/server/db/schema';
+import type { AppDatabase, DatabaseClient } from '@queryit/server/db/DatabaseClient';
+import { type NewUser, type User, users } from '@queryit/server/db/schema';
 import { count, eq } from 'drizzle-orm';
 
 /**

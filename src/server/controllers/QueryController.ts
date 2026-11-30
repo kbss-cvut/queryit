@@ -1,17 +1,17 @@
-import type { Controller } from '@query-it/server/controllers/Controller';
-import { getAuthenticatedUser } from '@query-it/server/middleware/requireAuth';
-import type { QueryService } from '@query-it/server/services/QueryService';
+import type { Controller } from '@queryit/server/controllers/Controller';
+import { getAuthenticatedUser } from '@queryit/server/middleware/requireAuth';
+import type { QueryService } from '@queryit/server/services/QueryService';
 import {
 	executeQuerySchema,
 	executionIdParamSchema,
 	type SparqlJsonResults,
-} from '@query-it/shared/schemas/execution.schema';
+} from '@queryit/shared/schemas/execution.schema';
 import {
 	createQuerySchema,
 	type QueryResponseDto,
 	queryIdParamSchema,
 	updateQuerySchema,
-} from '@query-it/shared/schemas/query.schema';
+} from '@queryit/shared/schemas/query.schema';
 import { type Request, type RequestHandler, type Response, Router } from 'express';
 
 /** Route-level middleware dependencies for {@link QueryController}. */

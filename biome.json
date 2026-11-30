@@ -25,7 +25,7 @@
 						"patterns": [
 							{
 								"group": ["./*", "./**", "../*", "../**"],
-								"message": "Relative imports are not allowed. Use @query-it/* path aliases instead."
+								"message": "Relative imports are not allowed. Use @queryit/* path aliases instead."
 							}
 						]
 					}

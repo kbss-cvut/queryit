@@ -11,8 +11,8 @@ export default defineConfig(({ mode }) => {
 		plugins: [react(), tailwindcss()],
 		resolve: {
 			alias: {
-				'@query-it/client': path.resolve(import.meta.dirname, 'src/client'),
-				'@query-it/shared': path.resolve(import.meta.dirname, 'src/shared'),
+				'@queryit/client': path.resolve(import.meta.dirname, 'src/client'),
+				'@queryit/shared': path.resolve(import.meta.dirname, 'src/shared'),
 			},
 		},
 		server: {

@@ -1,6 +1,6 @@
-import '@query-it/client/i18n';
-import '@query-it/client/index.css';
-import { App } from '@query-it/client/App';
+import '@queryit/client/i18n';
+import '@queryit/client/index.css';
+import { App } from '@queryit/client/App';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

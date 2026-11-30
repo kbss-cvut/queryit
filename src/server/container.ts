@@ -1,15 +1,15 @@
-import { App } from '@query-it/server/App';
-import { HttpSparqlClient } from '@query-it/server/clients/HttpSparqlClient';
-import type { EnvConfig } from '@query-it/server/config/env';
-import { AUTH_COOKIE_NAME, AuthController } from '@query-it/server/controllers/AuthController';
-import { QueryController } from '@query-it/server/controllers/QueryController';
-import { DatabaseClient } from '@query-it/server/db/DatabaseClient';
-import { createRateLimiter } from '@query-it/server/middleware/rateLimiter';
-import { createRequireAuth } from '@query-it/server/middleware/requireAuth';
-import { QueryRepository } from '@query-it/server/repositories/QueryRepository';
-import { UserRepository } from '@query-it/server/repositories/UserRepository';
-import { AuthService } from '@query-it/server/services/AuthService';
-import { QueryService } from '@query-it/server/services/QueryService';
+import { App } from '@queryit/server/App';
+import { HttpSparqlClient } from '@queryit/server/clients/HttpSparqlClient';
+import type { EnvConfig } from '@queryit/server/config/env';
+import { AUTH_COOKIE_NAME, AuthController } from '@queryit/server/controllers/AuthController';
+import { QueryController } from '@queryit/server/controllers/QueryController';
+import { DatabaseClient } from '@queryit/server/db/DatabaseClient';
+import { createRateLimiter } from '@queryit/server/middleware/rateLimiter';
+import { createRequireAuth } from '@queryit/server/middleware/requireAuth';
+import { QueryRepository } from '@queryit/server/repositories/QueryRepository';
+import { UserRepository } from '@queryit/server/repositories/UserRepository';
+import { AuthService } from '@queryit/server/services/AuthService';
+import { QueryService } from '@queryit/server/services/QueryService';
 
 /**
  * Instantiated runtime dependencies exposed to the server entry point.

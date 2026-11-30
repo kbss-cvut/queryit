@@ -3,7 +3,7 @@ import * as z from 'zod';
 const envSchema = z.object({
 	HOST: z.string().trim().min(1).default('0.0.0.0'),
 	PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-	DB_PATH: z.string().trim().min(1).default('./data/query-it.db'),
+	DB_PATH: z.string().trim().min(1).default('./data/queryit.db'),
 	SPARQL_ENDPOINT: z.url(),
 	SPARQL_AUTH_HEADER: z
 		.string()

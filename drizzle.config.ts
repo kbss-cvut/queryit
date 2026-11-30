@@ -5,6 +5,6 @@ export default defineConfig({
 	schema: './src/server/db/schema.ts',
 	out: './drizzle',
 	dbCredentials: {
-		url: process.env.DB_PATH || './data/query-it.db',
+		url: process.env.DB_PATH || './data/queryit.db',
 	},
 });

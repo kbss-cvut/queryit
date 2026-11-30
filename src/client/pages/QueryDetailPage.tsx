@@ -1,7 +1,7 @@
-import { QueryDetails } from '@query-it/client/component/queries/QueryDetails';
-import { translateError } from '@query-it/client/i18n/translateError';
-import { useSavedQuery } from '@query-it/client/query/hooks/useSavedQuery';
-import type { QueryResponseDto } from '@query-it/shared/schemas/query.schema';
+import { QueryDetails } from '@queryit/client/component/queries/QueryDetails';
+import { translateError } from '@queryit/client/i18n/translateError';
+import { useSavedQuery } from '@queryit/client/query/hooks/useSavedQuery';
+import type { QueryResponseDto } from '@queryit/shared/schemas/query.schema';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router';

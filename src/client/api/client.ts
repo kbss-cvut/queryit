@@ -2,7 +2,7 @@ import {
 	apiErrorResponseSchema,
 	type ErrorCode,
 	type ErrorDetails,
-} from '@query-it/shared/schemas/error.schema';
+} from '@queryit/shared/schemas/error.schema';
 
 export type ClientErrorCode = ErrorCode | 'HTTP_ERROR' | 'NETWORK_ERROR';
 

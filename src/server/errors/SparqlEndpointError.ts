@@ -1,4 +1,4 @@
-import { AppError } from '@query-it/server/errors/AppError';
+import { AppError } from '@queryit/server/errors/AppError';
 
 export class SparqlEndpointError extends AppError {
 	public constructor(message = 'Failed to execute query against SPARQL endpoint') {

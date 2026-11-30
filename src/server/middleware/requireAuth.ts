@@ -1,6 +1,6 @@
-import { UnauthorizedError } from '@query-it/server/errors/UnauthorizedError';
-import type { AuthService } from '@query-it/server/services/AuthService';
-import type { UserResponseDto } from '@query-it/shared/schemas/auth.schema';
+import { UnauthorizedError } from '@queryit/server/errors/UnauthorizedError';
+import type { AuthService } from '@queryit/server/services/AuthService';
+import type { UserResponseDto } from '@queryit/shared/schemas/auth.schema';
 import type { Request, RequestHandler } from 'express';
 
 const requestUsers = new WeakMap<Request, UserResponseDto>();

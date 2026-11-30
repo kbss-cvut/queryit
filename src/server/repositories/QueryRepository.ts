@@ -1,5 +1,5 @@
-import type { AppDatabase, DatabaseClient } from '@query-it/server/db/DatabaseClient';
-import { type NewSavedQuery, type SavedQuery, savedQueries } from '@query-it/server/db/schema';
+import type { AppDatabase, DatabaseClient } from '@queryit/server/db/DatabaseClient';
+import { type NewSavedQuery, type SavedQuery, savedQueries } from '@queryit/server/db/schema';
 import { asc, eq } from 'drizzle-orm';
 
 export class QueryRepository {

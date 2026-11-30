@@ -1,6 +1,6 @@
-import { QueryListItem } from '@query-it/client/component/queries/QueryListItem';
-import { translateError } from '@query-it/client/i18n/translateError';
-import type { QueryResponseDto } from '@query-it/shared/schemas/query.schema';
+import { QueryListItem } from '@queryit/client/component/queries/QueryListItem';
+import { translateError } from '@queryit/client/i18n/translateError';
+import type { QueryResponseDto } from '@queryit/shared/schemas/query.schema';
 import { Loader2, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';

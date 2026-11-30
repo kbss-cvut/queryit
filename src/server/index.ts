@@ -1,5 +1,5 @@
-import { env } from '@query-it/server/config/env';
-import { createContainer } from '@query-it/server/container';
+import { env } from '@queryit/server/config/env';
+import { createContainer } from '@queryit/server/container';
 
 const { app, dbClient, authService } = createContainer(env);
 

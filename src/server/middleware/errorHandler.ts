@@ -1,6 +1,6 @@
-import { AppError } from '@query-it/server/errors/AppError';
-import { InternalServerError } from '@query-it/server/errors/InternalServerError';
-import { ValidationError } from '@query-it/server/errors/ValidationError';
+import { AppError } from '@queryit/server/errors/AppError';
+import { InternalServerError } from '@queryit/server/errors/InternalServerError';
+import { ValidationError } from '@queryit/server/errors/ValidationError';
 import type { ErrorRequestHandler } from 'express';
 import * as z from 'zod';
 

@@ -1,4 +1,4 @@
-import type { SparqlJsonResults } from '@query-it/shared/schemas/execution.schema';
+import type { SparqlJsonResults } from '@queryit/shared/schemas/execution.schema';
 
 /**
  * Contract for communicating with an external SPARQL triplestore.

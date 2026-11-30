@@ -1,4 +1,4 @@
-import type en from '@query-it/client/i18n/locales/en.json';
+import type en from '@queryit/client/i18n/locales/en.json';
 
 declare module 'i18next' {
 	interface CustomTypeOptions {

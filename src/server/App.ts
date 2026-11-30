@@ -1,6 +1,6 @@
 import type { Server as HttpServer } from 'node:http';
-import type { Controller } from '@query-it/server/controllers/Controller';
-import { errorHandler } from '@query-it/server/middleware/errorHandler';
+import type { Controller } from '@queryit/server/controllers/Controller';
+import { errorHandler } from '@queryit/server/middleware/errorHandler';
 import cookieParser from 'cookie-parser';
 import express, { type Express } from 'express';
 

@@ -1,4 +1,4 @@
-import { ApiError } from '@query-it/client/api/client';
+import { ApiError } from '@queryit/client/api/client';
 import type { TFunction } from 'i18next';
 
 /**

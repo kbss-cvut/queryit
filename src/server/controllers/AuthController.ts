@@ -1,7 +1,7 @@
-import type { Controller } from '@query-it/server/controllers/Controller';
-import { getAuthenticatedUser } from '@query-it/server/middleware/requireAuth';
-import type { AuthService } from '@query-it/server/services/AuthService';
-import { loginSchema, type UserResponseDto } from '@query-it/shared/schemas/auth.schema';
+import type { Controller } from '@queryit/server/controllers/Controller';
+import { getAuthenticatedUser } from '@queryit/server/middleware/requireAuth';
+import type { AuthService } from '@queryit/server/services/AuthService';
+import { loginSchema, type UserResponseDto } from '@queryit/shared/schemas/auth.schema';
 import {
 	type CookieOptions,
 	type Request,
@@ -10,7 +10,7 @@ import {
 	Router,
 } from 'express';
 
-export const AUTH_COOKIE_NAME = 'query_it_token';
+export const AUTH_COOKIE_NAME = 'queryit_token';
 
 /** Configuration and middleware dependencies for {@link AuthController}. */
 export interface AuthControllerOptions {

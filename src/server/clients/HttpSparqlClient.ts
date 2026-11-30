@@ -1,11 +1,11 @@
-import type { SparqlClient } from '@query-it/server/clients/SparqlClient';
-import { QueryCancelledError } from '@query-it/server/errors/QueryCancelledError';
-import { ServerBusyError } from '@query-it/server/errors/ServerBusyError';
-import { SparqlEndpointError } from '@query-it/server/errors/SparqlEndpointError';
+import type { SparqlClient } from '@queryit/server/clients/SparqlClient';
+import { QueryCancelledError } from '@queryit/server/errors/QueryCancelledError';
+import { ServerBusyError } from '@queryit/server/errors/ServerBusyError';
+import { SparqlEndpointError } from '@queryit/server/errors/SparqlEndpointError';
 import {
 	type SparqlJsonResults,
 	sparqlJsonResultsSchema,
-} from '@query-it/shared/schemas/execution.schema';
+} from '@queryit/shared/schemas/execution.schema';
 
 /**
  * Configuration options for {@link HttpSparqlClient}.
