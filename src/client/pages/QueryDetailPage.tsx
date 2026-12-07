@@ -1,4 +1,5 @@
 import { QueryDetails } from '@queryit/client/component/queries/QueryDetails';
+import { QuerySparqlSection } from '@queryit/client/component/queries/QuerySparqlSection';
 import { translateError } from '@queryit/client/i18n/translateError';
 import { useSavedQuery } from '@queryit/client/query/hooks/useSavedQuery';
 import type { QueryResponseDto } from '@queryit/shared/schemas/query.schema';
@@ -43,7 +44,12 @@ function QueryDetailBody({ query, isLoading, error }: QueryDetailBodyProps) {
 		);
 	}
 
-	return <QueryDetails query={query} />;
+	return (
+		<>
+			<QueryDetails query={query} />
+			<QuerySparqlSection value={query.sparqlQuery} readOnly />
+		</>
+	);
 }
 
 /**

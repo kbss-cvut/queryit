@@ -13,7 +13,9 @@
 			"backToList": "Back to queries",
 			"loading": "Loading query...",
 			"notFound": "Query not found.",
-			"noDescription": "No description provided."
+			"noDescription": "No description provided.",
+			"sparqlTitle": "SPARQL Query",
+			"readOnly": "Read-only"
 		}
 	},
 	"errors": {

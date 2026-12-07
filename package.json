@@ -2,7 +2,7 @@
 	"name": "queryit",
 	"version": "0.0.1",
 	"description": "Simple app for running pre-defined SPARQL queries and downloading results",
-	"license": "MIT",
+	"license": "GPL-3.0",
 	"author": "Hubert Aschermann",
 	"type": "module",
 	"main": "dist/server/index.js",

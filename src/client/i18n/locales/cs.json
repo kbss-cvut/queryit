@@ -13,7 +13,9 @@
 			"backToList": "Zpět na dotazy",
 			"loading": "Načítání dotazu...",
 			"notFound": "Dotaz nebyl nalezen.",
-			"noDescription": "Popis není k dispozici."
+			"noDescription": "Popis není k dispozici.",
+			"sparqlTitle": "SPARQL dotaz",
+			"readOnly": "Pouze pro čtení"
 		}
 	},
 	"errors": {
