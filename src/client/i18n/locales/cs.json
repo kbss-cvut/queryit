@@ -16,6 +16,18 @@
 			"noDescription": "Popis není k dispozici.",
 			"sparqlTitle": "SPARQL dotaz",
 			"readOnly": "Pouze pro čtení"
+		},
+		"execution": {
+			"run": "Spustit dotaz",
+			"cancel": "Zrušit",
+			"resultsTitle": "Výsledky",
+			"rowCount_one": "{{count}} řádek",
+			"rowCount_few": "{{count}} řádky",
+			"rowCount_other": "{{count}} řádků",
+			"columnCount_one": "{{count}} sloupec",
+			"columnCount_few": "{{count}} sloupce",
+			"columnCount_other": "{{count}} sloupců",
+			"askResult": "Výsledek ASK"
 		}
 	},
 	"errors": {

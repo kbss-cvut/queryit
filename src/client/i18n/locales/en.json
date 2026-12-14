@@ -16,6 +16,16 @@
 			"noDescription": "No description provided.",
 			"sparqlTitle": "SPARQL Query",
 			"readOnly": "Read-only"
+		},
+		"execution": {
+			"run": "Run Query",
+			"cancel": "Cancel",
+			"resultsTitle": "Results",
+			"rowCount_one": "{{count}} row",
+			"rowCount_other": "{{count}} rows",
+			"columnCount_one": "{{count}} column",
+			"columnCount_other": "{{count}} columns",
+			"askResult": "ASK result"
 		}
 	},
 	"errors": {

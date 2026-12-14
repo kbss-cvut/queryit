@@ -21,13 +21,14 @@ export interface ExecutionState {
 	error: Error | null;
 	isRunning: boolean;
 	wasCancelled: boolean;
+	startedAt: number | null;
 	durationMs: number | null;
 	run: (queryId: string) => void;
 	cancel: () => void;
 }
 
 /**
- * Manages single-query SPARQL execution, live elapsed timing, and cooperative
+ * Manages single-query SPARQL execution, execution timing, and cooperative
  * client + server cancellation via TanStack Query `useMutation`.
  */
 export function useExecuteQuery(): ExecutionState {
@@ -39,6 +40,8 @@ export function useExecuteQuery(): ExecutionState {
 		data,
 		error: mutationError,
 		isPending,
+		isSuccess,
+		variables,
 	} = useMutation<SparqlJsonResults, Error, ExecuteMutationVariables>({
 		mutationFn: async ({ queryId, executionId, abortController }) => {
 			try {
@@ -95,10 +98,11 @@ export function useExecuteQuery(): ExecutionState {
 	const error = mutationError && !wasCancelled ? mutationError : null;
 
 	return {
-		results: data ?? null,
+		results: isSuccess ? data : null,
 		error,
 		isRunning: isPending,
 		wasCancelled,
+		startedAt: isPending ? (variables?.startedAt ?? null) : null,
 		durationMs,
 		run,
 		cancel,
