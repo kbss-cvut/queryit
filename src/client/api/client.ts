@@ -69,13 +69,21 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
 		serializedBody = JSON.stringify(options.body);
 	}
 
-	const response = await fetch(path, {
-		method: options.method ?? 'GET',
-		headers,
-		body: serializedBody,
-		signal: options.signal,
-		credentials: 'same-origin',
-	});
+	let response: Response;
+	try {
+		response = await fetch(path, {
+			method: options.method ?? 'GET',
+			headers,
+			body: serializedBody,
+			signal: options.signal,
+			credentials: 'same-origin',
+		});
+	} catch (err: unknown) {
+		if (options.signal?.aborted) {
+			throw err;
+		}
+		throw new ApiError(0, 'NETWORK_ERROR', 'Failed to reach the server');
+	}
 
 	if (!response.ok) {
 		throw await parseErrorResponse(response);
